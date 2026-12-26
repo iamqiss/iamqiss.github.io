@@ -1,0 +1,8 @@
+# Neo Qiss
+
+> Neo Qiss is a developer in Johannesburg, founder of the ride-hailing app Xit and creator of the R++ programming language.
+
+## Work
+- [Xit](https://xitapp.co.za): ride-hailing built around going out together.
+- [R++](https://github.com/iamqiss/rpp): experimental systems language, early prototype, compiles to C.
+- [Lyra K site](https://lyra.ngomaneneo24.workers.dev): unofficial website for the album Seasons.
