@@ -1,0 +1,43 @@
+---
+import Preview from '../components/Preview.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = 'Neo Qiss';
+const description = 'I code so bad it loops back around to genius (citation needed)';
+const url = new URL(base, Astro.site).href;
+const image = new URL(base + 'og.jpg', Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;700&family=JetBrains+Mono&display=swap">
+<style is:global>body{margin:0;background:#fdfdfc}h1,h2{font-family:Syne,sans-serif;font-weight:800}a{color:inherit}a:hover{opacity:.75}img{height:auto}</style>
+</head>
+<body>
+<div style="max-width:560px;margin:0 auto;overflow:hidden;font-family:Inter,sans-serif;background:#fdfdfc;color:#111">
+<header style="position:relative;padding-top:24px">
+<div aria-hidden="true" style="font:800 min(38vw,150px)/.9 Syne,sans-serif;color:#2b3cff;text-align:center;letter-spacing:-6px">NEO</div>
+<img src={base + "neo.jpg"} alt="Portrait of Neo Qiss" style="display:block;width:100%;margin-top:-72px;position:relative;mix-blend-mode:multiply">
+<h1 aria-label="Neo Qiss" style="position:absolute;left:0;right:0;bottom:0;margin:0;font-size:min(38vw,150px);line-height:.8;text-align:center;color:#fdfdfc;letter-spacing:-6px">QISS</h1>
+</header>
+<p style="margin:0;background:#2b3cff;color:#fff;padding:32px 24px;font:700 32px/1.2 Syne,sans-serif">I code so bad it loops back around to genius (citation needed)</p>
+<section style="background:#000;color:#fff;padding:56px 24px;display:flex;flex-direction:column;gap:20px;align-items:flex-start"><h2 style="margin:0;font-size:96px;line-height:.9;letter-spacing:-4px">Xit</h2><p style="margin:0;font-size:19px;line-height:1.45">Exit together. Ride-hailing built around your people: group outings, split fares, ride codes.</p><h3 style="margin:8px 0 0;font:700 24px Syne,sans-serif">Why I founded Xit</h3><p style="margin:0;font-size:19px;line-height:1.55">Getting a ride is the easy part. The hard part is everything around it: deciding where to go, seeing who’s in and splitting the money without it getting awkward. So “we should hang out” often stays in the group chat.</p><p style="margin:0;font-size:19px;line-height:1.55">I built Xit for the whole outing. It has to be fair too: drivers see what they earn and choose how they pay us, and riders know who’s picking them up.</p><p style="margin:0;font:700 24px/1.3 Syne,sans-serif">It’s a Joburg thing first. I want people to get out more, together.</p><p style="margin:0;font-size:19px;line-height:1.55">I also wanted to build something of my own, and grow it.</p><Preview url="https://xitapp.co.za" title="Xit" /></section>
+<section style="background:#c9ff4a;padding:56px 24px;display:flex;flex-direction:column;gap:20px;align-items:flex-start"><h2 style="margin:0;font-size:96px;line-height:.9;letter-spacing:-4px">R++</h2><p style="margin:0;font-size:19px;line-height:1.45">My experimental systems language. It aims to prove your code meets its contracts before it runs. Early prototype, compiles to C.</p><pre style="margin:0;align-self:stretch;overflow-x:auto;background:#111;color:#c9ff4a;border-radius:16px;padding:20px;font:14px/1.9 'JetBrains Mono',monospace">{`$ python -m unittest
+$ build/parser 2026`}</pre><Preview url="https://github.com/iamqiss/rpp" title="R++" /></section>
+<section style="background:#1d1412;color:#f1e3b0;padding:56px 0 40px;display:flex;flex-direction:column;gap:20px;align-items:flex-start"><h2 style="margin:0;font-size:96px;line-height:.9;letter-spacing:-4px;padding:20px 24px 0">Lyra K</h2><p style="margin:0;font-size:19px;line-height:1.45;padding:0 24px">An unofficial site. I felt like building one for Lyra K’s debut album, Seasons.</p><div style="align-self:stretch;padding:0 24px"><Preview url="https://lyra.ngomaneneo24.workers.dev" title="Lyra K (unofficial)" fallback={base + "lyra.jpg"} /></div></section>
+<footer style="padding:56px 24px"><h2 style="margin:0 0 24px;font-size:56px;line-height:1">Come say hi.</h2><a href="https://instagram.com/neoqiss" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;border-top:2px solid #111;font:700 30px Syne,sans-serif;color:#111;text-decoration:none"><span>Instagram</span><span>↗</span></a><a href="https://threads.com/@neoqiss" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;border-top:2px solid #111;font:700 30px Syne,sans-serif;color:#111;text-decoration:none"><span>Threads</span><span>↗</span></a><a href="https://tiktok.com/@neoqiss" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;border-top:2px solid #111;font:700 30px Syne,sans-serif;color:#111;text-decoration:none"><span>TikTok</span><span>↗</span></a><a href="https://x.com/NeoQiss" style="display:flex;justify-content:space-between;align-items:center;min-height:64px;border-top:2px solid #111;font:700 30px Syne,sans-serif;color:#111;text-decoration:none"><span>X</span><span>↗</span></a></footer>
+</div>
+</body>
+</html>

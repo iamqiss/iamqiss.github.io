@@ -1,0 +1,33 @@
+---
+// Reads the linked page's Open Graph tags when the site is built
+const { url, title, fallback } = Astro.props;
+let og = {};
+try {
+  const res = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (res.ok) {
+    for (const tag of (await res.text()).match(/<meta\s[^>]*>/gi) ?? []) {
+      const key = tag.match(/(?:property|name)=["']og:(title|description|image)["']/i)?.[1];
+      const value = tag.match(/content=(["'])(.*?)\1/i)?.[2];
+      if (key && value) og[key] = value.replaceAll('&amp;', '&').replaceAll('&#39;', "'").replaceAll('&quot;', '"');
+    }
+  }
+} catch (e) {
+  console.warn('No preview for ' + url, e.message);
+}
+const image = og.image ? new URL(og.image, url).href : fallback;
+---
+<a href={url} class="preview">
+  {image && <img src={image} alt="">}
+  <span>
+    <strong>{og.title ?? title}</strong>
+    {og.description && <small>{og.description}</small>}
+    <small>{new URL(url).hostname} ↗</small>
+  </span>
+</a>
+<style>
+  .preview { align-self: stretch; display: block; overflow: hidden; border-radius: 16px; background: #fff; color: #111; text-decoration: none; }
+  img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+  span { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+  strong { font-size: 18px; }
+  small { font-size: 14px; line-height: 1.4; color: #555; }
+</style>
