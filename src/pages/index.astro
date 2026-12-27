@@ -7,8 +7,10 @@ const url = new URL(base, Astro.site).href;
 const image = new URL(base + 'og.jpg', Astro.site).href;
 const person = { '@type': 'Person', '@id': url + '#neo', name: 'Neo Qiss', url, image: new URL(base + 'neo-qiss.webp', Astro.site).href, description, jobTitle: 'Founder',
   address: { '@type': 'PostalAddress', addressLocality: 'Johannesburg', addressCountry: 'ZA' },
-  sameAs: ['https://github.com/iamqiss','https://instagram.com/neoqiss','https://threads.com/@neoqiss','https://tiktok.com/@neoqiss','https://x.com/NeoQiss'] };
-const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ProfilePage', url, name: title, mainEntity: person });
+  sameAs: ['https://za.linkedin.com/in/neo-qiss-094a0128b','https://github.com/iamqiss','https://instagram.com/neoqiss','https://threads.com/@neoqiss','https://tiktok.com/@neoqiss','https://x.com/NeoQiss'] };
+const schema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', '@id': url + '#website', url, name: 'Neo Qiss' },
+  { '@type': 'ProfilePage', url, name: title, isPartOf: { '@id': url + '#website' }, mainEntity: person } ] });
 ---
 <!doctype html>
 <html lang="en-ZA">
@@ -29,6 +31,8 @@ const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Prof
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/png" sizes="96x96" href={base + "favicon.png"}>
+<link rel="apple-touch-icon" href={base + "apple-touch-icon.png"}>
 <meta name="theme-color" content="#2a1712">
 <meta name="google-site-verification" content="Ro_M9MTgfs0w-tyKkSICj8NJUd7bfyAUcn5I9nm3kC8" />
 <script type="application/ld+json" set:html={schema}></script>
